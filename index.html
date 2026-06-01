@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>FLE Version 4 Starter</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:1200px;margin:auto;padding:20px}
+.section{border:1px solid #ccc;padding:15px;margin:10px 0;border-radius:8px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #ccc;padding:6px}
+button{padding:8px 12px;margin:4px}
+</style>
+</head>
+<body>
+<h1>FLE Version 4 Starter</h1>
+
+<div class="section">
+<h2>Student & Technology</h2>
+<input id="student" placeholder="Student Name"><br><br>
+
+<label>Right Device</label>
+<select id="rightDevice">
+<option>None</option><option>Hearing Aid (HA)</option>
+<option>Cochlear Implant (CI)</option>
+<option>Bone Conduction Device</option>
+<option>Roger Focus (APD)</option>
+<option>CROS</option><option>BiCROS</option><option>Other</option>
+</select>
+<input id="rightModel" placeholder="Right Device Model"><br><br>
+
+<label>Left Device</label>
+<select id="leftDevice">
+<option>None</option><option>Hearing Aid (HA)</option>
+<option>Cochlear Implant (CI)</option>
+<option>Bone Conduction Device</option>
+<option>Roger Focus (APD)</option>
+<option>CROS</option><option>BiCROS</option><option>Other</option>
+</select>
+<input id="leftModel" placeholder="Left Device Model"><br><br>
+
+<label>DM Transmitter</label>
+<select id="tx">
+<option>None</option><option>Roger Touchscreen Mic (TSM)</option>
+<option>Roger On</option><option>Roger Select</option>
+<option>EduMic</option><option>Mini Mic</option>
+<option>Multi Mic</option><option>PartnerMic</option>
+<option>ConnectClip</option><option>Soundfield System</option>
+<option>Other</option>
+</select>
+
+<h3>DM Receivers</h3>
+<label><input type="checkbox" value="Roger 20">Roger 20</label>
+<label><input type="checkbox" value="Roger 21">Roger 21</label>
+<label><input type="checkbox" value="Roger X">Roger X</label>
+<label><input type="checkbox" value="HA Integrated Receiver">HA Integrated Receiver</label>
+<label><input type="checkbox" value="CI Integrated Receiver">CI Integrated Receiver</label>
+<label><input type="checkbox" value="Roger Focus">Roger Focus</label>
+</div>
+
+<div class="section">
+<h2>Condition</h2>
+<select id="condition"><option>Right</option><option>Left</option><option>Binaural</option><option>None</option></select>
+<select id="distance"><option>3 ft</option><option>15 ft</option></select>
+<select id="env"><option>Quiet</option><option>Noise (4-Talker Babble)</option></select>
+<select id="dm"><option>OFF</option><option>ON</option></select>
+</div>
+
+<div class="section">
+<h2>Session Dashboard</h2>
+<button onclick="saveList()">Save List Results</button>
+<button onclick="newStudent()">New Student</button>
+<table id="tbl">
+<tr><th>List</th><th>Condition</th><th>Distance</th><th>Environment</th><th>DM</th></tr>
+</table>
+</div>
+
+<script>
+let session=JSON.parse(localStorage.getItem('FLE_SESSION')||'{"lists":[]}');
+
+function render(){
+ let t=document.getElementById('tbl');
+ t.innerHTML='<tr><th>List</th><th>Condition</th><th>Distance</th><th>Environment</th><th>DM</th></tr>';
+ session.lists.forEach((x,i)=>{
+  t.innerHTML += `<tr><td>${i+1}</td><td>${x.condition}</td><td>${x.distance}</td><td>${x.environment}</td><td>${x.dm}</td></tr>`;
+ });
+}
+
+function save(){
+ localStorage.setItem('FLE_SESSION',JSON.stringify(session));
+}
+
+function saveList(){
+ session.lists.push({
+  condition:condition.value,
+  distance:distance.value,
+  environment:env.value,
+  dm:dm.value
+ });
+ save();
+ render();
+ alert('List saved');
+}
+
+function newStudent(){
+ if(confirm('Clear session?')){
+  session={lists:[]};
+  save();
+  render();
+ }
+}
+
+render();
+</script>
+</body>
+</html>
